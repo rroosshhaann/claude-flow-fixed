@@ -2,10 +2,10 @@
 
 <div align="center">
 
-[![🌟 Star on GitHub](https://img.shields.io/github/stars/yourusername/claude-flow-fixed?style=for-the-badge&logo=github&color=gold)](https://github.com/yourusername/claude-flow-fixed)
-[![📦 NPX Ready](https://img.shields.io/npm/v/claude-flow?style=for-the-badge&logo=npm&color=blue&label=v1.0.72-fixed)](https://github.com/yourusername/claude-flow-fixed)
-[![⚡ Claude Code](https://img.shields.io/badge/Claude%20Code-TTY%20Fixed-green?style=for-the-badge&logo=anthropic)](https://github.com/yourusername/claude-flow-fixed)
-[![🦕 Multi-Runtime](https://img.shields.io/badge/Runtime-Node%20%7C%20Deno-blue?style=for-the-badge&logo=javascript)](https://github.com/yourusername/claude-flow-fixed)
+[![🌟 Star on GitHub](https://img.shields.io/github/stars/rroosshhaann/claude-flow-fixed?style=for-the-badge&logo=github&color=gold)](https://github.com/rroosshhaann/claude-flow-fixed)
+[![📦 NPX Ready](https://img.shields.io/npm/v/claude-flow?style=for-the-badge&logo=npm&color=blue&label=v1.0.72-fixed)](https://github.com/rroosshhaann/claude-flow-fixed)
+[![⚡ Claude Code](https://img.shields.io/badge/Claude%20Code-TTY%20Fixed-green?style=for-the-badge&logo=anthropic)](https://github.com/rroosshhaann/claude-flow-fixed)
+[![🦕 Multi-Runtime](https://img.shields.io/badge/Runtime-Node%20%7C%20Deno-blue?style=for-the-badge&logo=javascript)](https://github.com/rroosshhaann/claude-flow-fixed)
 [![⚡ TypeScript](https://img.shields.io/badge/TypeScript-Full%20Support-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
 [![🛡️ MIT License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge&logo=opensourceinitiative)](https://opensource.org/licenses/MIT)
 
@@ -30,10 +30,10 @@
 
 ```bash
 # Install directly from this repository (recommended)
-npm install -g git+https://github.com/yourusername/claude-flow-fixed.git
+npm install -g git+https://github.com/rroosshhaann/claude-flow-fixed.git
 
 # Or using GitHub shorthand
-npm install -g yourusername/claude-flow-fixed
+npm install -g rroosshhaann/claude-flow-fixed
 
 # Verify installation
 claude-flow --version
@@ -46,14 +46,14 @@ claude-flow init --sparc
 
 ```bash
 # Clone and install locally
-git clone https://github.com/yourusername/claude-flow-fixed.git
+git clone https://github.com/rroosshhaann/claude-flow-fixed.git
 cd claude-flow-fixed
 npm install
 npm link
 
 # Install specific branch or tag
-npm install -g yourusername/claude-flow-fixed#branch-name
-npm install -g yourusername/claude-flow-fixed#v1.0.72-fixed
+npm install -g rroosshhaann/claude-flow-fixed#branch-name
+npm install -g rroosshhaann/claude-flow-fixed#v1.0.72-fixed
 
 # Create offline package
 npm pack  # Creates claude-flow-1.0.72.tgz
@@ -67,7 +67,7 @@ npm install -g claude-flow-1.0.72.tgz
 npm uninstall -g claude-flow
 
 # Reinstall latest from this fork
-npm install -g yourusername/claude-flow-fixed
+npm install -g rroosshhaann/claude-flow-fixed
 ```
 
 ## 🚀 **Core Features**
@@ -315,7 +315,7 @@ claude-flow --version  # Should show from this fork
 # Clean install
 npm uninstall -g claude-flow
 npm cache clean --force
-npm install -g yourusername/claude-flow-fixed
+npm install -g rroosshhaann/claude-flow-fixed
 ```
 
 ## 📜 **License**
@@ -336,6 +336,6 @@ MIT License - Same as original claude-flow
 
 **Ready to orchestrate AI agents without terminal errors?**
 
-[⭐ Star this repo](https://github.com/yourusername/claude-flow-fixed) • [🐛 Report Issue](https://github.com/yourusername/claude-flow-fixed/issues) • [💡 Discussions](https://github.com/yourusername/claude-flow-fixed/discussions)
+[⭐ Star this repo](https://github.com/rroosshhaann/claude-flow-fixed) • [🐛 Report Issue](https://github.com/rroosshhaann/claude-flow-fixed/issues) • [💡 Discussions](https://github.com/rroosshhaann/claude-flow-fixed/discussions)
 
 </div>
