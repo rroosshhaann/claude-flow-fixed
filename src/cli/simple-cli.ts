@@ -254,10 +254,15 @@ Mode: ${mode} | ${options.parallel ? 'Parallel' : 'Sequential'} | Memory: ${opti
     await fs.writeFile(promptFile, fullPrompt, 'utf8');
     
     // Launch claude with the prompt file
-    const claudeProcess = spawn('bash', ['-c', `cat "${promptFile}" | claude --dangerously-skip-permissions`], {
-      stdio: 'inherit',
+    const claudeProcess = spawn('claude', ['--dangerously-skip-permissions'], {
+      stdio: ['pipe', 'inherit', 'inherit'],
       shell: false
     });
+    
+    // Read the file and pipe to stdin
+    const promptContent = await fs.readFile(promptFile, 'utf8');
+    claudeProcess.stdin.write(promptContent);
+    claudeProcess.stdin.end();
     
     claudeProcess.on('error', (error) => {
       if (error.code === 'ENOENT') {

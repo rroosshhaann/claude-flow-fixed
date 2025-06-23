@@ -1,6 +1,7 @@
 // sparc.js - SPARC development mode commands
 import { printSuccess, printError, printWarning } from '../utils.js';
 import { createSparcPrompt } from './sparc-modes/index.js';
+import { spawn } from 'child_process';
 
 export async function sparcCommand(subArgs, flags) {
   const sparcCmd = subArgs[0];
@@ -70,11 +71,12 @@ export async function sparcCommand(subArgs, flags) {
 async function listSparcModes(subArgs) {
   try {
     // Get the actual working directory where the command was run from
-    const workingDir = Deno.env.get('PWD') || Deno.cwd();
+    const workingDir = process.env.PWD || process.cwd();
     const configPath = `${workingDir}/.roomodes`;
     let configContent;
     try {
-      configContent = await Deno.readTextFile(configPath);
+      const fs = await import('fs/promises');
+      configContent = await fs.readFile(configPath, 'utf-8');
     } catch (error) {
       printError('SPARC configuration file (.roomodes) not found');
       console.log(`Please ensure .roomodes file exists in: ${workingDir}`);
@@ -122,11 +124,12 @@ async function showModeInfo(subArgs) {
   
   try {
     // Get the actual working directory where the command was run from
-    const workingDir = Deno.env.get('PWD') || Deno.cwd();
+    const workingDir = process.env.PWD || process.cwd();
     const configPath = `${workingDir}/.roomodes`;
     let configContent;
     try {
-      configContent = await Deno.readTextFile(configPath);
+      const fs = await import('fs/promises');
+      configContent = await fs.readFile(configPath, 'utf-8');
     } catch (error) {
       printError('SPARC configuration file (.roomodes) not found');
       console.log(`Please ensure .roomodes file exists in: ${workingDir}`);
@@ -177,11 +180,12 @@ async function runSparcMode(subArgs, flags) {
   
   try {
     // Get the actual working directory where the command was run from
-    const workingDir = Deno.env.get('PWD') || Deno.cwd();
+    const workingDir = process.env.PWD || process.cwd();
     const configPath = `${workingDir}/.roomodes`;
     let configContent;
     try {
-      configContent = await Deno.readTextFile(configPath);
+      const fs = await import('fs/promises');
+      configContent = await fs.readFile(configPath, 'utf-8');
     } catch (error) {
       printError('SPARC configuration file (.roomodes) not found');
       console.log(`Please ensure .roomodes file exists in: ${workingDir}`);
@@ -335,7 +339,6 @@ async function executeClaude(enhancedTask, toolsList, instanceId, memoryNamespac
   
   // Build arguments array correctly
   const claudeArgs = [];
-  claudeArgs.push(enhancedTask);
   
   // Add --dangerously-skip-permissions by default unless --enable-permissions is set
   if (!enablePermissions) {
@@ -344,7 +347,6 @@ async function executeClaude(enhancedTask, toolsList, instanceId, memoryNamespac
   
   if (isNonInteractive) {
     // Non-interactive mode: add additional flags
-    claudeArgs.push('-p'); // Use short form for print
     claudeArgs.push('--output-format', 'stream-json');
     claudeArgs.push('--verbose');
   } else {
@@ -396,33 +398,31 @@ async function executeClaude(enhancedTask, toolsList, instanceId, memoryNamespac
     // Log the actual command being executed
     console.log('\n🚀 Executing command:');
     console.log(`Command: claude`);
-    console.log(`Working Directory: ${Deno.cwd()}`);
+    console.log(`Working Directory: ${process.cwd()}`);
     console.log(`Number of args: ${claudeArgs.length}`);
     
     // Check if claude command exists
     try {
-      const checkCommand = new Deno.Command('which', {
-        args: ['claude'],
-        stdout: 'piped',
-        stderr: 'piped',
-      });
-      const checkResult = await checkCommand.output();
-      if (!checkResult.success) {
-        console.error('❌ Error: claude command not found in PATH');
-        console.error('Please ensure claude CLI is installed and in your PATH');
-        return;
-      }
-      const claudePath = new TextDecoder().decode(checkResult.stdout).trim();
+      const { execSync } = await import('child_process');
+      const claudePath = execSync('which claude', { encoding: 'utf-8' }).trim();
       console.log(`Claude path: ${claudePath}`);
     } catch (e) {
-      console.warn('⚠️  Could not verify claude command location');
+      console.error('❌ Error: claude command not found in PATH');
+      console.error('Please ensure claude CLI is installed and in your PATH');
+      return;
     }
     
     // Check if we're in a TTY environment and handle accordingly
     let command;
-    const isTTY = Deno.isatty(Deno.stdin.rid);
+    // Use Node.js process.stdin.isTTY instead of Deno API
+    const isTTY = process.stdin.isTTY;
+    console.log(`🔍 TTY Detection: ${isTTY ? 'TTY' : 'Non-TTY'} environment`);
     
-    if (!isTTY) {
+    // Debug: Show what arguments we're passing to claude
+    console.log('🔍 Debug: Claude arguments:', claudeArgs);
+    console.log('🔍 Debug: Enhanced task length:', enhancedTask.length, 'characters');
+    
+    if (!isTTY || isTTY === undefined) {
       console.log('⚠️  Non-TTY environment detected, using pseudo-terminal...');
       
       // Build the claude command with properly escaped arguments
@@ -430,49 +430,87 @@ async function executeClaude(enhancedTask, toolsList, instanceId, memoryNamespac
         arg.includes(' ') || arg.includes('"') ? `'${arg.replace(/'/g, "'\\''")}'` : arg
       ).join(' ')}`;
       
-      command = new Deno.Command('script', {
-        args: ['-q', '-c', claudeCmd, '/dev/null'],
-        cwd: Deno.cwd(),
+      console.log('🔍 Debug: Full claude command:', claudeCmd);
+      
+      const claudeProcess = spawn('script', ['-q', '-c', claudeCmd, '/dev/null'], {
+        stdio: ['pipe', 'inherit', 'inherit'],
+        shell: false,
+        cwd: process.cwd(),
         env: {
-          ...Deno.env.toObject(),
+          ...process.env,
           CLAUDE_INSTANCE_ID: instanceId,
           CLAUDE_SPARC_MODE: 'true',
           CLAUDE_FLOW_MEMORY_ENABLED: 'true',
           CLAUDE_FLOW_MEMORY_NAMESPACE: memoryNamespace,
-          CLAUDE_WORKING_DIRECTORY: Deno.cwd(),
+          CLAUDE_WORKING_DIRECTORY: process.cwd(),
           FORCE_COLOR: '1',
           CLAUDE_CODE_DISABLE_READLINE: '1',  // Fix for Ink raw mode error
-        },
-        stdin: 'inherit',
-        stdout: 'inherit',
-        stderr: 'inherit',
+        }
+      });
+      
+      console.log('\n📡 Spawning claude process...');
+      console.log('Full command: script -q -c', claudeCmd.substring(0, 100), '... /dev/null\n');
+      
+      // Write the prompt to stdin and close it
+      claudeProcess.stdin.write(enhancedTask);
+      claudeProcess.stdin.end();
+      
+      // Wait for process to complete
+      await new Promise((resolve, reject) => {
+        claudeProcess.on('close', (code) => {
+          if (code === 0) {
+            printSuccess(`SPARC instance ${instanceId} completed successfully`);
+            resolve();
+          } else {
+            printError(`SPARC instance ${instanceId} exited with code ${code}`);
+            reject(new Error(`Process exited with code ${code}`));
+          }
+        });
+        
+        claudeProcess.on('error', (err) => {
+          printError(`Failed to execute Claude: ${err.message}`);
+          reject(err);
+        });
       });
     } else {
-      command = new Deno.Command('claude', {
-        args: claudeArgs,
-        cwd: Deno.cwd(),
+      const claudeProcess = spawn('claude', claudeArgs, {
+        stdio: ['pipe', 'inherit', 'inherit'],
+        shell: false,
+        cwd: process.cwd(),
         env: {
-          ...Deno.env.toObject(),
+          ...process.env,
           CLAUDE_INSTANCE_ID: instanceId,
           CLAUDE_SPARC_MODE: 'true',
           CLAUDE_FLOW_MEMORY_ENABLED: 'true',
           CLAUDE_FLOW_MEMORY_NAMESPACE: memoryNamespace,
-          CLAUDE_WORKING_DIRECTORY: Deno.cwd(),
-        },
-        stdin: 'inherit',
-        stdout: 'inherit',
-        stderr: 'inherit',
+          CLAUDE_WORKING_DIRECTORY: process.cwd(),
+        }
       });
-    }
-    
-    console.log('\n📡 Spawning claude process...\n');
-    const child = command.spawn();
-    const status = await child.status;
-    
-    if (status.success) {
-      printSuccess(`SPARC instance ${instanceId} completed successfully`);
-    } else {
-      printError(`SPARC instance ${instanceId} exited with code ${status.code}`);
+      
+      console.log('\n📡 Spawning claude process...');
+      console.log('Full command: claude', claudeArgs.join(' '), '\n');
+      
+      // Write the prompt to stdin and close it
+      claudeProcess.stdin.write(enhancedTask);
+      claudeProcess.stdin.end();
+      
+      // Wait for process to complete
+      await new Promise((resolve, reject) => {
+        claudeProcess.on('close', (code) => {
+          if (code === 0) {
+            printSuccess(`SPARC instance ${instanceId} completed successfully`);
+            resolve();
+          } else {
+            printError(`SPARC instance ${instanceId} exited with code ${code}`);
+            reject(new Error(`Process exited with code ${code}`));
+          }
+        });
+        
+        claudeProcess.on('error', (err) => {
+          printError(`Failed to execute Claude: ${err.message}`);
+          reject(err);
+        });
+      });
     }
   } catch (err) {
     printError(`Failed to execute Claude: ${err.message}`);
