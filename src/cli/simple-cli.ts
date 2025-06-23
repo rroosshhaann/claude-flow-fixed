@@ -254,7 +254,12 @@ Mode: ${mode} | ${options.parallel ? 'Parallel' : 'Sequential'} | Memory: ${opti
     await fs.writeFile(promptFile, fullPrompt, 'utf8');
     
     // Launch claude with the prompt file
-    const claudeProcess = spawn('claude', ['--dangerously-skip-permissions'], {
+    const claudeArgs = ['--dangerously-skip-permissions'];
+    if (options.verbose) {
+      claudeArgs.push('--verbose');
+    }
+    
+    const claudeProcess = spawn('claude', claudeArgs, {
       stdio: ['pipe', 'inherit', 'inherit'],
       shell: false
     });
@@ -264,7 +269,55 @@ Mode: ${mode} | ${options.parallel ? 'Parallel' : 'Sequential'} | Memory: ${opti
     claudeProcess.stdin.write(promptContent);
     claudeProcess.stdin.end();
     
-    claudeProcess.on('error', (error) => {
+    // Show process ID in verbose mode
+    if (options.verbose) {
+      console.log(`🆔 Process ID: ${claudeProcess.pid}`);
+    }
+    
+    console.log('\n📊 Claude is processing your request...');
+    console.log('⏳ This may take a few minutes for complex tasks.');
+    console.log('💡 Output will appear when processing is complete.');
+    
+    if (options.verbose) {
+      console.log(`🔍 Process ID will be shown when spawned`);
+      console.log(`📁 Temp prompt file: ${promptFile}`);
+      console.log(`🎯 Mode: ${mode}`);
+      console.log(`📝 Prompt length: ${fullPrompt.length} characters`);
+    } else {
+      console.log('🔍 To monitor progress in another terminal: ps aux | grep claude');
+      console.log('📝 For verbose output, use: ./claude-flow sparc run <mode> "<task>" --verbose');
+    }
+    
+    // Start a simple progress indicator
+    const startTime = Date.now();
+    const progressInterval = setInterval(() => {
+      const elapsed = Math.floor((Date.now() - startTime) / 1000);
+      if (options.verbose) {
+        process.stdout.write(`\r⏱️  Running for ${elapsed}s | PID: ${claudeProcess.pid} | Mode: ${mode} (Press Ctrl+C to cancel)`);
+      } else {
+        process.stdout.write(`\r⏱️  Running for ${elapsed}s... (Press Ctrl+C to cancel)`);
+      }
+    }, 1000);
+    
+    // Handle Ctrl+C to cleanup progress indicator
+    const handleInterrupt = () => {
+      clearInterval(progressInterval);
+      process.stdout.write('\r' + ' '.repeat(60) + '\r');
+      console.log('\n⚠️  Interrupted by user');
+      process.exit(1);
+    };
+    
+    const cleanup = () => {
+      clearInterval(progressInterval);
+      const clearLength = options.verbose ? 120 : 60; // More space for verbose mode
+      process.stdout.write('\r' + ' '.repeat(clearLength) + '\r'); // Clear the progress line
+      process.removeListener('SIGINT', handleInterrupt);
+    };
+    
+    process.on('SIGINT', handleInterrupt);
+    
+    claudeProcess.on('error', (error: any) => {
+      cleanup();
       if (error.code === 'ENOENT') {
         printError('Claude Code is not installed or not in PATH');
         console.log('\n📦 To install Claude Code:');
@@ -282,6 +335,7 @@ Mode: ${mode} | ${options.parallel ? 'Parallel' : 'Sequential'} | Memory: ${opti
     });
     
     claudeProcess.on('exit', async (code) => {
+      cleanup();
       // Cleanup temp file
       try {
         await fs.unlink(promptFile);
@@ -1768,6 +1822,7 @@ See .claude/commands/swarm/ for detailed documentation on each strategy.
     .option('--monitor', 'Enable real-time monitoring')
     .option('--batch', 'Use batch operations for file handling')
     .option('--timeout <minutes>', 'Set execution timeout in minutes', '60')
+    .option('--verbose, -v', 'Enable verbose output and progress monitoring')
     .action(async (prompt, options) => {
       if (!prompt) {
         printSuccess('SPARC Development System - Complete Mode Collection');
