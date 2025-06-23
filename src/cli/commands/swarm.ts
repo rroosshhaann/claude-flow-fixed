@@ -419,10 +419,20 @@ When you're done, please end with "TASK COMPLETED" on its own line.`;
       // For real-time output, we need to capture it differently
       // First run with piped to capture for file, then run with inherit for display
       
-      // Create a wrapper script that will tee the output
+      // Create a wrapper script that will tee the output with TTY handling
       const wrapperScript = `#!/bin/bash
-claude ${claudeArgs.map(arg => `"${arg}"`).join(' ')} | tee "${agentDir}/output.txt"
-exit \${PIPESTATUS[0]}`;
+# Check if we're in a TTY environment
+if [ -t 0 ]; then
+    # TTY environment - run claude directly
+    claude ${claudeArgs.map(arg => `"${arg}"`).join(' ')} | tee "${agentDir}/output.txt"
+    exit \${PIPESTATUS[0]}
+else
+    # Non-TTY environment - use script command
+    echo "⚠️  Non-TTY environment detected, using pseudo-terminal..."
+    export FORCE_COLOR=1
+    script -q -c "claude ${claudeArgs.map(arg => `'${arg.replace(/'/g, "'\"'\"'")}'`).join(' ')}" /dev/null | tee "${agentDir}/output.txt"
+    exit \${PIPESTATUS[0]}
+fi`;
       
       const wrapperPath = `${agentDir}/wrapper.sh`;
       await Deno.writeTextFile(wrapperPath, wrapperScript);

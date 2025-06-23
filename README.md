@@ -1,382 +1,341 @@
-# 🌊 Claude-Flow v1.0.72: Advanced AI Agent Orchestration Platform
+# 🌊 Claude-Flow v1.0.72: Advanced AI Agent Orchestration Platform (TTY Fixed)
 
 <div align="center">
 
-[![🌟 Star on GitHub](https://img.shields.io/github/stars/ruvnet/claude-code-flow?style=for-the-badge&logo=github&color=gold)](https://github.com/ruvnet/claude-code-flow)
-[![📦 NPX Ready](https://img.shields.io/npm/v/claude-flow?style=for-the-badge&logo=npm&color=blue&label=v1.0.72)](https://www.npmjs.com/package/claude-flow)
-[![⚡ Claude Code](https://img.shields.io/badge/Claude%20Code-Ready-green?style=for-the-badge&logo=anthropic)](https://github.com/ruvnet/claude-code-flow)
-[![🦕 Multi-Runtime](https://img.shields.io/badge/Runtime-Node%20%7C%20Deno-blue?style=for-the-badge&logo=javascript)](https://github.com/ruvnet/claude-code-flow)
+[![🌟 Star on GitHub](https://img.shields.io/github/stars/yourusername/claude-flow-fixed?style=for-the-badge&logo=github&color=gold)](https://github.com/yourusername/claude-flow-fixed)
+[![📦 NPX Ready](https://img.shields.io/npm/v/claude-flow?style=for-the-badge&logo=npm&color=blue&label=v1.0.72-fixed)](https://github.com/yourusername/claude-flow-fixed)
+[![⚡ Claude Code](https://img.shields.io/badge/Claude%20Code-TTY%20Fixed-green?style=for-the-badge&logo=anthropic)](https://github.com/yourusername/claude-flow-fixed)
+[![🦕 Multi-Runtime](https://img.shields.io/badge/Runtime-Node%20%7C%20Deno-blue?style=for-the-badge&logo=javascript)](https://github.com/yourusername/claude-flow-fixed)
 [![⚡ TypeScript](https://img.shields.io/badge/TypeScript-Full%20Support-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
 [![🛡️ MIT License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge&logo=opensourceinitiative)](https://opensource.org/licenses/MIT)
 
 </div>
 
+> 🎉 **This is a fixed fork of [claude-flow](https://github.com/ruvnet/claude-flow) that resolves "Raw mode is not supported" errors in WSL, SSH, VS Code terminals, and other environments.**
+
 ## 🎯 **Transform Your Development Workflow**
 
 **Claude-Flow** is the ultimate orchestration platform that revolutionizes how you work with Claude Code. Coordinate **multiple AI agents** simultaneously, manage complex workflows, and build sophisticated applications with AI-powered development.
 
-> 🔥 **One command to rule them all**: `npx claude-flow@latest init --sparc` - Deploy a full AI agent coordination system in seconds!
+### 🔧 **Key Fixes in This Fork**
 
+- ✅ **No More Raw Mode Errors** - Works in WSL, SSH, VS Code terminals
+- ✅ **Fixed Quote Handling** - Complex commands with quotes work properly
+- ✅ **Non-Interactive Mode** - Automatic `--print` flag usage
+- ✅ **Environment Compatibility** - Works in any terminal environment
 
-## 🚀 **What's New in v1.0.72**
+## ⚡ **Quick Start**
 
-### 🎯 **Claude Code Settings Optimization**
-- **✅ Auto-Settings Creation**: `init` command now creates `.claude/settings.json` with automation-optimized settings
-- **✅ Extended Timeouts**: 5-minute default, 10-minute max for Bash commands (300s/600s)
-- **✅ Full Tool Permissions**: All tools allowed with wildcards `(*)` for complete automation
-- **✅ Large Output Support**: 500KB character limit for handling extensive outputs
-- **✅ Automation Features**: Parallel execution, batch operations, and auto-save to memory enabled
+### 🚀 **Installation from This Fork**
 
-### 🔧 **Enhanced SPARC Integration**
-- **✅ Better Prompts**: SPARC and swarm prompts now emphasize batch tools and memory usage
-- **✅ Memory First**: All modes now save to memory after each step for better coordination
-- **✅ Agent Clarity**: Swarm prompts specify exact agent counts and immediate execution
-- **✅ Task Tracking**: Added visual progress indicators and task format to all prompts
-- **✅ Action-Oriented**: Changed from planning to immediate execution language
-
-### 🚀 **Developer Experience**
-- **✅ Zero Configuration**: Optimal settings applied automatically on init
-- **✅ Long Operations**: Support for extended running tasks without timeouts
-- **✅ Better Reliability**: Auto-accept for Claude Code warnings in swarm mode
-- **✅ Version Consistency**: All components updated to v1.0.72
-
----
-
-## ⚡ **Quick Start** 
-
-### 🚀 **Instant Setup**
 ```bash
-# Install and initialize with SPARC development environment
-npx claude-flow@latest init --sparc
+# Install directly from this repository (recommended)
+npm install -g git+https://github.com/yourusername/claude-flow-fixed.git
 
-# Use the local wrapper (created by init)
-./claude-flow start --ui --port 3000
+# Or using GitHub shorthand
+npm install -g yourusername/claude-flow-fixed
 
-# Run SPARC commands
-./claude-flow sparc "build a REST API"
+# Verify installation
+claude-flow --version
+
+# Initialize with SPARC development environment
+claude-flow init --sparc
 ```
 
-### 🎛️ **SPARC Development Modes** (17 Specialized Agents)
-```bash
-# List all available SPARC modes
-./claude-flow sparc modes
+### 📦 **Alternative Installation Methods**
 
-# Run specific development workflows
-./claude-flow sparc run coder "implement user authentication"
-./claude-flow sparc run architect "design microservice architecture"
-./claude-flow sparc tdd "create test suite for API"
+```bash
+# Clone and install locally
+git clone https://github.com/yourusername/claude-flow-fixed.git
+cd claude-flow-fixed
+npm install
+npm link
+
+# Install specific branch or tag
+npm install -g yourusername/claude-flow-fixed#branch-name
+npm install -g yourusername/claude-flow-fixed#v1.0.72-fixed
+
+# Create offline package
+npm pack  # Creates claude-flow-1.0.72.tgz
+npm install -g claude-flow-1.0.72.tgz
 ```
 
-## 🏗️ **Core Features**
+### 🔄 **Updating**
 
-### 🤖 **Multi-Agent Orchestration**
-- **Parallel Execution**: Run up to 10 agents concurrently with BatchTool
-- **Smart Coordination**: Intelligent task distribution and load balancing
-- **Memory Sharing**: Persistent knowledge bank across all agents
-- **Real-time Monitoring**: Live dashboard for agent status and progress
-
-### 🧠 **SPARC Development Framework**
-- **17 Specialized Modes**: Architect, Coder, TDD, Security, DevOps, and more
-- **Workflow Orchestration**: Complete development lifecycle automation
-- **Interactive & Non-interactive**: Flexible execution modes
-- **Boomerang Pattern**: Iterative development with continuous refinement
-
-### 📊 **Advanced Monitoring & Analytics**
-- **System Health Dashboard**: Real-time metrics and performance tracking
-- **Task Coordination**: Dependency management and conflict resolution
-- **Terminal Pool Management**: Efficient resource utilization
-- **Coverage Reports**: Comprehensive test and code coverage analysis
-
----
-
-## 🛠️ **Installation & Setup**
-
-### **Method 1: Quick Start with NPX (Recommended)**
 ```bash
-# Initialize with full SPARC environment
-npx claude-flow@latest init --sparc
+# Uninstall current version
+npm uninstall -g claude-flow
 
-# This creates:
-# ✓ Local ./claude-flow wrapper script
-# ✓ .claude/ directory with configuration
-# ✓ CLAUDE.md (project instructions for Claude Code)
-# ✓ .roomodes (17 pre-configured SPARC modes)
-# ✓ Swarm command documentation
-
-# Start using immediately
-./claude-flow start --ui --port 3000
+# Reinstall latest from this fork
+npm install -g yourusername/claude-flow-fixed
 ```
 
-### **Method 2: Global Installation**
-```bash
-# Install globally
-npm install -g claude-flow
+## 🚀 **Core Features**
 
-# Initialize anywhere
+### 🤖 **AI Agent Swarms**
+Coordinate multiple specialized AI agents working in parallel:
+
+```bash
+# Development swarm with 8 agents
+claude-flow swarm "Build complete e-commerce platform" \
+  --strategy development \
+  --mode hierarchical \
+  --max-agents 8 \
+  --parallel
+
+# Analysis swarm
+claude-flow swarm "Analyze codebase for improvements" \
+  --strategy analysis \
+  --output reports/analysis.json
+
+# Testing swarm
+claude-flow swarm "Create comprehensive test suite" \
+  --strategy testing \
+  --mode distributed
+```
+
+### 🎯 **SPARC Development System**
+17 specialized development modes for every need:
+
+```bash
+# List all available modes
+claude-flow sparc modes
+
+# Test-driven development
+claude-flow sparc tdd "User authentication with JWT"
+
+# Research mode
+claude-flow sparc run researcher "Best practices for microservices"
+
+# Code review
+claude-flow sparc run reviewer "Security audit of API endpoints"
+
+# Architecture design
+claude-flow sparc run architect "Design scalable event system"
+```
+
+### 💾 **Intelligent Memory System**
+Persistent storage for cross-agent coordination:
+
+```bash
+# Store project context
+claude-flow memory store "tech_stack" "React, Node.js, PostgreSQL"
+claude-flow memory store "api_design" "RESTful with JWT auth"
+
+# Agents automatically access memory
+claude-flow sparc "implement user service using tech_stack and api_design from memory"
+
+# Query and manage memory
+claude-flow memory list
+claude-flow memory get "tech_stack"
+claude-flow memory export project-context.json
+```
+
+### 📊 **Advanced Task Orchestration**
+Manage complex workflows with dependencies:
+
+```bash
+# Create workflow with dependencies
+claude-flow task create "Setup database" --priority high
+claude-flow task create "Build API" --depends-on "Setup database"
+claude-flow task create "Create UI" --depends-on "Build API"
+claude-flow task create "Write tests" --parallel
+
+# Execute workflow
+claude-flow task workflow execute
+
+# Monitor progress
+claude-flow monitor
+```
+
+## 🔥 **Powerful Examples**
+
+### Example 1: Full Stack Application
+```bash
+# Initialize project
 claude-flow init --sparc
 
-# Use directly
-claude-flow start --ui
-```
+# Phase 1: Research and design
+claude-flow sparc run researcher "Research modern full-stack architectures"
+claude-flow sparc run architect "Design scalable SaaS architecture"
 
-### **Method 3: Local Project Installation**
-```bash
-# Add to project
-npm install claude-flow --save-dev
-
-# Initialize
-npx claude-flow init --sparc
-
-# Use with local wrapper
-./claude-flow start --ui
-```
-
----
-
-## 🎮 **Usage Examples**
-
-### 🚀 **Basic Operations**
-```bash
-# Check system status
-./claude-flow status
-
-# Start orchestration with Web UI
-./claude-flow start --ui --port 3000
-
-# Check MCP server status
-./claude-flow mcp status
-
-# Manage agents
-./claude-flow agent spawn researcher --name "DataBot"
-./claude-flow agent info agent-123
-./claude-flow agent terminate agent-123
-```
-
-### 🔥 **Advanced Workflows**
-
-#### **Multi-Agent Development**
-```bash
-# Deploy swarm for full-stack development
-./claude-flow swarm "Build e-commerce platform" \
+# Phase 2: Implementation swarm
+claude-flow swarm "Implement complete SaaS platform with:
+- React/TypeScript frontend
+- Node.js/Express backend  
+- PostgreSQL with migrations
+- Redis caching
+- JWT authentication
+- WebSocket real-time features
+- Docker containerization" \
   --strategy development \
-  --max-agents 5 \
+  --mode hierarchical \
+  --max-agents 10 \
+  --parallel
+
+# Phase 3: Testing and deployment
+claude-flow sparc run tester "Create E2E test suite"
+claude-flow sparc run documenter "Generate API documentation"
+```
+
+### Example 2: Codebase Modernization
+```bash
+# Comprehensive analysis
+claude-flow swarm "Analyze legacy codebase for:
+- Code smells and anti-patterns
+- Security vulnerabilities
+- Performance bottlenecks
+- Missing tests
+- Outdated dependencies
+- Architectural improvements" \
+  --strategy analysis \
+  --output reports/modernization-plan.json
+
+# Implement improvements
+claude-flow swarm "Modernize codebase based on analysis" \
+  --strategy maintenance \
+  --mode distributed \
+  --max-agents 8
+```
+
+### Example 3: Microservices Development
+```bash
+# Design microservices
+claude-flow sparc run architect "Design microservices for e-commerce"
+
+# Parallel service development
+claude-flow swarm "Develop microservices:
+- User service with authentication
+- Product catalog service
+- Order management service
+- Payment processing service
+- Notification service
+- API Gateway" \
+  --strategy development \
   --parallel \
-  --monitor
+  --max-agents 12
 
-# BatchTool parallel development
-batchtool run --parallel \
-  "./claude-flow sparc run architect 'design user auth'" \
-  "./claude-flow sparc run code 'implement login API'" \
-  "./claude-flow sparc run tdd 'create auth tests'" \
-  "./claude-flow sparc run security-review 'audit auth flow'"
+# Integration testing
+claude-flow sparc run tester "Create microservices integration tests"
 ```
-
-#### **SPARC Development Modes**
-```bash
-# Complete development workflow
-./claude-flow sparc run ask "research best practices for microservices"
-./claude-flow sparc run architect "design scalable architecture"
-./claude-flow sparc run code "implement user service"
-./claude-flow sparc run tdd "create comprehensive test suite"
-./claude-flow sparc run integration "integrate all services"
-./claude-flow sparc run devops "setup CI/CD pipeline"
-```
-
-#### **Memory & Coordination**
-```bash
-# Store and query project knowledge
-./claude-flow memory store requirements "User auth with JWT"
-./claude-flow memory store architecture "Microservice design patterns"
-./claude-flow memory query auth
-
-# Task coordination
-./claude-flow task create research "Market analysis for AI tools"
-./claude-flow task workflow examples/development-pipeline.json
-```
-
----
 
 ## 📋 **Available Commands**
 
-### **Core Commands**
-| Command | Description | Example |
-|---------|-------------|---------|
-| `init` | Initialize project with Claude integration | `./claude-flow init --sparc` |
-| `start` | Start orchestration system | `./claude-flow start --ui` |
-| `status` | Show system health and metrics | `./claude-flow status` |
-| `agent` | Manage AI agents and hierarchies | `./claude-flow agent spawn researcher` |
-| `swarm` | Advanced multi-agent coordination | `./claude-flow swarm "Build API" --parallel` |
+### Core Commands
+- `init [--sparc]` - Initialize project with SPARC modes
+- `start [--ui]` - Start orchestration system with optional web UI
+- `status` - Show comprehensive system status
+- `monitor` - Real-time monitoring dashboard
 
-### **SPARC Development Modes**
-| Mode | Purpose | Example |
-|------|---------|---------|
-| `architect` | System design and architecture | `./claude-flow sparc run architect "design API"` |
-| `code` | Code development and implementation | `./claude-flow sparc run code "user authentication"` |
-| `tdd` | Test-driven development | `./claude-flow sparc run tdd "payment system"` |
-| `security-review` | Security auditing and analysis | `./claude-flow sparc run security-review "auth flow"` |
-| `integration` | System integration and testing | `./claude-flow sparc run integration "microservices"` |
-| `devops` | Deployment and CI/CD | `./claude-flow sparc run devops "k8s deployment"` |
+### Agent Management
+- `agent spawn <type>` - Create specialized AI agent
+- `agent list` - List all active agents
+- `spawn <type>` - Quick agent creation (alias)
 
-### **Memory & Coordination**
-| Command | Description | Example |
-|---------|-------------|---------|
-| `memory store` | Store information in knowledge bank | `./claude-flow memory store key "value"` |
-| `memory query` | Search stored information | `./claude-flow memory query "authentication"` |
-| `task create` | Create and manage tasks | `./claude-flow task create research "AI trends"` |
-| `monitor` | Real-time system monitoring | `./claude-flow monitor --dashboard` |
+### Development Commands
+- `sparc <task>` - Run SPARC orchestrator (default)
+- `sparc run <mode> <task>` - Run specific SPARC mode
+- `sparc tdd <feature>` - Test-driven development
+- `swarm <objective> [options]` - Multi-agent swarm coordination
 
-### **Enterprise Commands**
-| Command | Description | Example |
-|---------|-------------|---------|
-| `project` | Project lifecycle management | `./claude-flow project create "API Project" --type web-app` |
-| `deploy` | Deployment automation & strategies | `./claude-flow deploy create "v1.2.0" --strategy blue-green` |
-| `cloud` | Multi-cloud infrastructure management | `./claude-flow cloud resources create "web-server" compute` |
-| `security` | Security scanning & compliance | `./claude-flow security scan "Vulnerability Check" ./src` |
-| `analytics` | Performance analytics & insights | `./claude-flow analytics insights --timerange 7d` |
-| `audit` | Enterprise audit logging | `./claude-flow audit report compliance --framework SOC2` |
+### Memory & Task Management
+- `memory <subcommand>` - Manage persistent memory
+- `task <subcommand>` - Create and manage tasks
+- `workflow <file>` - Execute workflow files
 
----
+### Additional Features
+- `mcp <subcommand>` - MCP server management
+- `claude <subcommand>` - Claude integration tools
+- `session` - Terminal session management
+- `repl` - Interactive REPL mode
 
-## 🏗️ **Architecture Overview**
+## 🛠️ **Technical Details**
 
-### **Multi-Layer Agent System**
-```
-┌─────────────────────────────────────────────────────────┐
-│                 BatchTool Orchestrator                  │
-├─────────────────────────────────────────────────────────┤
-│  Agent 1    Agent 2    Agent 3    Agent 4    Agent 5   │
-│ Architect │   Coder   │   TDD    │ Security │  DevOps   │
-├─────────────────────────────────────────────────────────┤
-│              Shared Memory Bank & Coordination          │
-├─────────────────────────────────────────────────────────┤
-│         Terminal Pool & Resource Management             │
-├─────────────────────────────────────────────────────────┤
-│              Claude Code Integration Layer              │
-└─────────────────────────────────────────────────────────┘
-```
+### What Was Fixed
 
-### **Key Components**
-- **🎛️ Orchestrator**: Central coordination and task distribution
-- **🤖 Agent Pool**: Specialized AI agents for different domains
-- **🧠 Memory Bank**: Persistent knowledge sharing across agents
-- **📊 Monitor**: Real-time metrics and health monitoring
-- **🔗 MCP Server**: Model Context Protocol for tool integration
+1. **Ink Raw Mode Error**
+   - Forces `--print` flag on all Claude invocations
+   - Sets `CLAUDE_CODE_DISABLE_READLINE=1` environment variable
+   - Handles non-TTY environments gracefully
 
----
+2. **Quote Escaping Issues**
+   - Changed `shell: true` to `shell: false` in process spawning
+   - Direct argument passing instead of shell command strings
+   - Proper handling of complex prompts with quotes
 
-## 🧪 **Testing & Quality Assurance**
+3. **SPARC Command Hanging**
+   - Forces non-interactive mode in SPARC execution
+   - Automatic TTY detection and handling
 
-### **Comprehensive Test Coverage**
-```bash
-# Run full test suite
-npm test
+4. **Swarm Execution Problems**
+   - Fixed command piping and process spawning
+   - Better error handling and output capture
 
-# Run specific test categories
-npm run test:unit        # Unit tests
-npm run test:integration # Integration tests
-npm run test:e2e         # End-to-end tests
-
-# Generate coverage reports
-npm run test:coverage
-
-# Lint and typecheck
-npm run lint
-npm run typecheck
-```
-
-### **Quality Metrics (v1.0.72)**
-- **✅ Project-Focused**: CLAUDE.md explicitly guides building user applications
-- **✅ Clear Instructions**: No confusion about modifying claude-flow itself
-- **✅ Real Examples**: All documentation shows building actual applications
-- **✅ NPM Publishing**: Fully compatible with npx and global installation
-- **✅ Cross-Platform**: Windows, Mac, and Linux support
-
----
-
-## 📚 **Documentation & Resources**
-
-### **Getting Started**
-- [🚀 Quick Start Guide](./docs/quick-start.md)
-- [⚙️ Configuration Options](./docs/configuration.md)
-- [🤖 Agent Management](./docs/agents.md)
-- [🧠 SPARC Development](./docs/sparc-modes.md)
-
-### **Advanced Topics**
-- [🔧 BatchTool Integration](./docs/batchtool.md)
-- [📊 Monitoring & Analytics](./docs/monitoring.md)
-- [🔗 MCP Server Setup](./docs/mcp-integration.md)
-- [🔒 Security Best Practices](./docs/security.md)
-
-### **API Reference**
-- [📖 Command Reference](./docs/commands.md)
-- [🎛️ Configuration Schema](./docs/config-schema.md)
-- [🔌 Plugin Development](./docs/plugins.md)
-- [🛠️ Troubleshooting](./docs/troubleshooting.md)
-
----
+### Files Modified
+- `/cli.js` - Entry point shell handling
+- `/src/cli/simple-cli.ts` - Main CLI implementation
+- `/src/cli/simple-commands/sparc.js` - SPARC command fixes
+- `/src/cli/commands/claude.ts` - Claude command execution
+- `/src/cli/simple-commands/swarm.js` - Swarm implementation
+- `/src/cli/commands/swarm.ts` - TypeScript swarm handling
 
 ## 🤝 **Contributing**
 
-We welcome contributions! Here's how to get started:
+1. Fork this repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Test in non-TTY environment to ensure compatibility
+4. Commit changes (`git commit -m 'Add amazing feature'`)
+5. Push to branch (`git push origin feature/amazing-feature`)
+6. Open a Pull Request
 
-### **Development Setup**
+## 📚 **Documentation**
+
+- [Comprehensive Usage Guide](./USAGE-GUIDE.md) - Detailed workflows and examples
+- [Technical Changes](./CHANGES-MADE.md) - All TTY-related modifications
+- [Original README](./README-ORIGINAL.md) - Original claude-flow documentation
+
+## 🐛 **Troubleshooting**
+
+### Still getting TTY errors?
 ```bash
-# Clone the repository
-git clone https://github.com/ruvnet/claude-code-flow.git
-cd claude-code-flow
+# Set environment variable
+export CLAUDE_CODE_DISABLE_READLINE=1
 
-# Install dependencies
-npm install
-
-# Build the project
-npm run build
-
-# Run tests
-npm test
-
-# Link for local development
-npm link
+# Verify you have the fixed version
+claude-flow --version  # Should show from this fork
 ```
 
-### **Contributing Guidelines**
-- 🐛 **Bug Reports**: Use GitHub issues with detailed reproduction steps
-- 💡 **Feature Requests**: Propose new features with use cases
-- 🔧 **Pull Requests**: Follow our coding standards and include tests
-- 📚 **Documentation**: Help improve docs and examples
+### No output from commands?
+- Commands run in non-interactive mode with `--print`
+- Output appears when command completes
+- Check `ps aux | grep claude` to verify it's running
 
----
+### Installation issues?
+```bash
+# Clean install
+npm uninstall -g claude-flow
+npm cache clean --force
+npm install -g yourusername/claude-flow-fixed
+```
 
-## 📄 **License**
+## 📜 **License**
 
-MIT License - see [LICENSE](./LICENSE) for details.
+MIT License - Same as original claude-flow
 
----
+## 🙏 **Credits**
 
-## 🎉 **Acknowledgments**
-
-- **Anthropic**: For the amazing Claude AI that powers this platform
-- **Node.js Team**: For the excellent JavaScript runtime
-- **Open Source Community**: For contributions and feedback
-- **SPARC Methodology**: For the structured development approach
+- Original [claude-flow](https://github.com/ruvnet/claude-flow) by [ruvnet](https://github.com/ruvnet)
+- TTY fixes implemented based on:
+  - [GitHub Issue #404](https://github.com/anthropics/claude-code/issues/404)
+  - [Container Use PR #40](https://github.com/dagger/container-use/pull/40)
+- Community feedback and testing
 
 ---
 
 <div align="center">
 
-### **🚀 Ready to transform your development workflow?**
+**Ready to orchestrate AI agents without terminal errors?**
 
-```bash
-npx claude-flow@latest init --sparc
-```
-
-**Join thousands of developers already using Claude-Flow!**
-
-[![GitHub](https://img.shields.io/badge/GitHub-ruvnet/claude--code--flow-blue?style=for-the-badge&logo=github)](https://github.com/ruvnet/claude-code-flow)
-[![NPM](https://img.shields.io/badge/NPM-claude--flow-red?style=for-the-badge&logo=npm)](https://www.npmjs.com/package/claude-flow)
-[![Discord](https://img.shields.io/badge/Discord-Join%20Community-purple?style=for-the-badge&logo=discord)](https://discord.gg/claude-flow)
-
----
-
-**Built with ❤️ by [rUv](https://github.com/ruvnet) | Powered by Claude AI**
+[⭐ Star this repo](https://github.com/yourusername/claude-flow-fixed) • [🐛 Report Issue](https://github.com/yourusername/claude-flow-fixed/issues) • [💡 Discussions](https://github.com/yourusername/claude-flow-fixed/discussions)
 
 </div>

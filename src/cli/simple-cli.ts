@@ -2867,11 +2867,20 @@ Use ▶ to indicate actionable items`;
         console.log(`📝 Prompt written to: ${promptFile}`);
         console.log(`📏 Prompt length: ${swarmPrompt.length} characters`);
         
-        // Launch claude with the prompt file
-        const claudeProcess = spawn('bash', ['-c', `cat "${promptFile}" | claude --dangerously-skip-permissions`], {
-          stdio: 'inherit',
-          shell: false
+        // Launch claude with the prompt file - using --print flag for non-interactive mode
+        // Read the prompt file and pipe to claude
+        const promptContent = await fs.readFile(promptFile, 'utf8');
+        const claudeProcess = spawn('claude', ['--print', '--dangerously-skip-permissions'], {
+          stdio: ['pipe', 'inherit', 'inherit'],
+          env: {
+            ...process.env,
+            CLAUDE_CODE_DISABLE_READLINE: '1'  // This environment variable disables Ink's raw mode!
+          }
         });
+        
+        // Write the prompt to stdin
+        claudeProcess.stdin.write(promptContent);
+        claudeProcess.stdin.end();
 
         claudeProcess.on('error', (error) => {
           if (error.code === 'ENOENT') {

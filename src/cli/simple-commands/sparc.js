@@ -329,7 +329,8 @@ function buildToolsFromGroups(groups) {
 
 async function executeClaude(enhancedTask, toolsList, instanceId, memoryNamespace, subArgs) {
   // Check for non-interactive mode
-  const isNonInteractive = subArgs.includes('--non-interactive') || subArgs.includes('-n');
+  // Always force non-interactive to avoid Ink raw mode issues
+  const isNonInteractive = true; // Force to prevent TTY errors
   const enablePermissions = subArgs.includes('--enable-permissions');
   
   // Build arguments array correctly
@@ -417,21 +418,52 @@ async function executeClaude(enhancedTask, toolsList, instanceId, memoryNamespac
       console.warn('⚠️  Could not verify claude command location');
     }
     
-    const command = new Deno.Command('claude', {
-      args: claudeArgs,
-      cwd: Deno.cwd(), // Explicitly set working directory to current directory
-      env: {
-        ...Deno.env.toObject(),
-        CLAUDE_INSTANCE_ID: instanceId,
-        CLAUDE_SPARC_MODE: 'true',
-        CLAUDE_FLOW_MEMORY_ENABLED: 'true',
-        CLAUDE_FLOW_MEMORY_NAMESPACE: memoryNamespace,
-        CLAUDE_WORKING_DIRECTORY: Deno.cwd(), // Also pass as env variable
-      },
-      stdin: 'inherit',
-      stdout: 'inherit',
-      stderr: 'inherit',
-    });
+    // Check if we're in a TTY environment and handle accordingly
+    let command;
+    const isTTY = Deno.isatty(Deno.stdin.rid);
+    
+    if (!isTTY) {
+      console.log('⚠️  Non-TTY environment detected, using pseudo-terminal...');
+      
+      // Build the claude command with properly escaped arguments
+      const claudeCmd = `claude ${claudeArgs.map(arg => 
+        arg.includes(' ') || arg.includes('"') ? `'${arg.replace(/'/g, "'\\''")}'` : arg
+      ).join(' ')}`;
+      
+      command = new Deno.Command('script', {
+        args: ['-q', '-c', claudeCmd, '/dev/null'],
+        cwd: Deno.cwd(),
+        env: {
+          ...Deno.env.toObject(),
+          CLAUDE_INSTANCE_ID: instanceId,
+          CLAUDE_SPARC_MODE: 'true',
+          CLAUDE_FLOW_MEMORY_ENABLED: 'true',
+          CLAUDE_FLOW_MEMORY_NAMESPACE: memoryNamespace,
+          CLAUDE_WORKING_DIRECTORY: Deno.cwd(),
+          FORCE_COLOR: '1',
+          CLAUDE_CODE_DISABLE_READLINE: '1',  // Fix for Ink raw mode error
+        },
+        stdin: 'inherit',
+        stdout: 'inherit',
+        stderr: 'inherit',
+      });
+    } else {
+      command = new Deno.Command('claude', {
+        args: claudeArgs,
+        cwd: Deno.cwd(),
+        env: {
+          ...Deno.env.toObject(),
+          CLAUDE_INSTANCE_ID: instanceId,
+          CLAUDE_SPARC_MODE: 'true',
+          CLAUDE_FLOW_MEMORY_ENABLED: 'true',
+          CLAUDE_FLOW_MEMORY_NAMESPACE: memoryNamespace,
+          CLAUDE_WORKING_DIRECTORY: Deno.cwd(),
+        },
+        stdin: 'inherit',
+        stdout: 'inherit',
+        stderr: 'inherit',
+      });
+    }
     
     console.log('\n📡 Spawning claude process...\n');
     const child = command.spawn();

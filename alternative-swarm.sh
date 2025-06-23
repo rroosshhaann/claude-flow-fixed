@@ -1,0 +1,22 @@
+#!/bin/bash
+# Alternative swarm execution that bypasses Claude Code's Ink issues
+
+echo "🚀 Alternative Swarm Execution (bypassing Claude Code TTY issues)"
+echo "================================================================"
+echo ""
+echo "Objective: $1"
+echo "Strategy: ${2:-maintenance}"
+echo ""
+echo "This is a workaround for the Ink raw mode issue in your environment."
+echo ""
+echo "Options to fix the actual issue:"
+echo "1. Try running in VS Code's integrated terminal"
+echo "2. Use Windows Terminal instead of WSL terminal"
+echo "3. SSH into WSL with: ssh -t localhost"
+echo "4. Set up a proper PTY allocation"
+echo ""
+echo "For now, you can:"
+echo "- Use claude-flow's other commands that don't invoke Claude Code"
+echo "- Run Claude Code directly in a different terminal"
+echo "- Use the VS Code extension version of Claude Code"
+echo ""

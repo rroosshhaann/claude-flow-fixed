@@ -503,11 +503,31 @@ Begin execution now. Create all necessary files and provide a complete, working 
           claudeArgs.push('--dangerously-skip-permissions');
         }
         
-        // Spawn claude process
-        const claudeProcess = spawn('claude', claudeArgs, {
-          stdio: ['pipe', 'inherit', 'inherit'],
-          shell: false
-        });
+        // Spawn claude process with TTY handling
+        let claudeProcess;
+        
+        // Check if we're in a TTY environment
+        if (!process.stdin.isTTY || process.stdin.isTTY === undefined) {
+          console.log('⚠️  Non-TTY environment detected, using pseudo-terminal...');
+          
+          // Use script command to create pseudo-terminal with safer argument passing
+          const claudeCmd = `claude ${claudeArgs.map(arg => JSON.stringify(arg)).join(' ')}`;
+          
+          claudeProcess = spawn('script', ['-q', '-c', claudeCmd, '/dev/null'], {
+            stdio: ['pipe', 'inherit', 'inherit'],
+            shell: false,
+            env: {
+              ...process.env,
+              FORCE_COLOR: '1',
+              CLAUDE_CODE_DISABLE_READLINE: '1'  // Fix for Ink raw mode error
+            }
+          });
+        } else {
+          claudeProcess = spawn('claude', claudeArgs, {
+            stdio: ['pipe', 'inherit', 'inherit'],
+            shell: false
+          });
+        }
         
         // Write the prompt to stdin and close it
         claudeProcess.stdin.write(swarmPrompt);

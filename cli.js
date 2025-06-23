@@ -36,7 +36,7 @@ if (existsSync(compiledPath)) {
   
   const tsxProcess = spawn('npx', ['tsx', sourcePath, ...process.argv.slice(2)], {
     stdio: 'inherit',
-    shell: true
+    shell: false  // Don't use shell to avoid quote escaping issues
   });
   
   tsxProcess.on('error', (error) => {

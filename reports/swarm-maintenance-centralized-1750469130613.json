@@ -1,0 +1,13 @@
+{
+  "objective": "test",
+  "strategy": "maintenance",
+  "mode": "centralized",
+  "maxAgents": 5,
+  "timeout": 5,
+  "parallel": false,
+  "monitor": false,
+  "output": "json",
+  "outputDir": "./reports",
+  "timestamp": "2025-06-21T01:25:30.613Z",
+  "id": "swarm-maintenance-centralized-1750469130613"
+}

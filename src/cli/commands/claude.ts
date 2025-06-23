@@ -77,23 +77,50 @@ export const claudeCommand = new Command()
         console.log(colors.gray(`Task: ${task}`));
         console.log(colors.gray(`Tools: ${tools}`));
         
-        // Spawn Claude process
-        const claude = spawn('claude', claudeArgs, {
-          stdio: 'inherit',
-          env: {
-            ...process.env,
-            CLAUDE_INSTANCE_ID: instanceId,
-            CLAUDE_FLOW_MODE: options.mode,
-            CLAUDE_FLOW_COVERAGE: options.coverage.toString(),
-            CLAUDE_FLOW_COMMIT: options.commit,
-          }
-        });
+        // Check if we're in a TTY environment
+        let claude;
+        if (!process.stdin.isTTY || process.stdin.isTTY === undefined) {
+          console.log(colors.yellow('⚠️  Non-TTY environment detected, using pseudo-terminal...'));
+          
+          // Build the claude command
+          const claudeCmd = `claude ${claudeArgs.map(arg => 
+            arg.includes(' ') || arg.includes('"') ? `'${arg.replace(/'/g, "'\\''")}'` : arg
+          ).join(' ')}`;
+          
+          // Use script command to create a pseudo-terminal
+          claude = spawn('script', ['-q', '-c', claudeCmd, '/dev/null'], {
+            stdio: 'inherit',
+            env: {
+              ...process.env,
+              CLAUDE_INSTANCE_ID: instanceId,
+              CLAUDE_FLOW_MODE: options.mode,
+              CLAUDE_FLOW_COVERAGE: options.coverage.toString(),
+              CLAUDE_FLOW_COMMIT: options.commit,
+              CLAUDE_CODE_DISABLE_READLINE: '1',  // Fix for Ink raw mode error
+              FORCE_COLOR: '1',
+              CLAUDE_CODE_DISABLE_READLINE: '1',  // Fix for Ink raw mode error
+            }
+          });
+        } else {
+          // Normal TTY environment
+          claude = spawn('claude', claudeArgs, {
+            stdio: 'inherit',
+            env: {
+              ...process.env,
+              CLAUDE_INSTANCE_ID: instanceId,
+              CLAUDE_FLOW_MODE: options.mode,
+              CLAUDE_FLOW_COVERAGE: options.coverage.toString(),
+              CLAUDE_FLOW_COMMIT: options.commit,
+              CLAUDE_CODE_DISABLE_READLINE: '1',  // Fix for Ink raw mode error
+            }
+          });
+        }
         
-        claude.on('error', (err) => {
+        claude.on('error', (err: Error) => {
           console.error(colors.red('Failed to spawn Claude:'), err.message);
         });
         
-        claude.on('exit', (code) => {
+        claude.on('exit', (code: number | null) => {
           if (code === 0) {
             console.log(colors.green(`Claude instance ${instanceId} completed successfully`));
           } else {
